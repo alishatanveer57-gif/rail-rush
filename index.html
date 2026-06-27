@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Rail Rush — Endless Runner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-wrap">
+    <canvas id="game"></canvas>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="hud-pill"><span class="ic">🏃</span><span id="score">0</span></div>
+        <div class="hud-pill"><span class="ic">🪙</span><span id="coins">0</span></div>
+      </div>
+      <div class="hud-right">
+        <div class="hud-pill speed"><span id="speed">x1.0</span></div>
+        <button id="pauseBtn" class="icon-btn" title="Pause">⏸</button>
+        <button id="muteBtn" class="icon-btn" title="Mute">🔊</button>
+      </div>
+    </div>
+
+    <!-- Start screen -->
+    <div id="menu" class="overlay">
+      <h1 class="logo">RAIL <span>RUSH</span></h1>
+      <p class="tag">An endless runner on the tracks</p>
+      <button id="playBtn" class="big-btn">▶ PLAY</button>
+      <div class="controls-card">
+        <h3>Controls</h3>
+        <ul>
+          <li><b>◀ ▶</b> / <b>A D</b> &nbsp;— switch lane</li>
+          <li><b>▲</b> / <b>W</b> / <b>Space</b> &nbsp;— jump</li>
+          <li><b>▼</b> / <b>S</b> &nbsp;— roll</li>
+          <li><b>Swipe</b> on touch screens</li>
+          <li><b>P</b> — pause</li>
+        </ul>
+      </div>
+      <p class="best">Best: <span id="bestMenu">0</span></p>
+    </div>
+
+    <!-- Game over -->
+    <div id="gameover" class="overlay hidden">
+      <h1 class="go-title">CRASH!</h1>
+      <div class="score-card">
+        <div><span class="lbl">Score</span><span id="finalScore">0</span></div>
+        <div><span class="lbl">Coins</span><span id="finalCoins">0</span></div>
+        <div><span class="lbl">Best</span><span id="bestScore">0</span></div>
+      </div>
+      <button id="retryBtn" class="big-btn">↻ RUN AGAIN</button>
+    </div>
+
+    <!-- Pause -->
+    <div id="pause" class="overlay hidden">
+      <h1 class="logo small">PAUSED</h1>
+      <button id="resumeBtn" class="big-btn">▶ RESUME</button>
+      <button id="quitBtn" class="ghost-btn">Quit to menu</button>
+    </div>
+
+    <!-- Mobile touch buttons -->
+    <div id="touch-controls" class="hidden">
+      <button data-act="left">◀</button>
+      <div class="touch-mid">
+        <button data-act="jump">▲</button>
+        <button data-act="roll">▼</button>
+      </div>
+      <button data-act="right">▶</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
